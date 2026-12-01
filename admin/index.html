@@ -1,0 +1,98 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>NEY SHOES – Administration</title>
+<style>
+:root{--bg:#f1f2f4;--ink:#15181d;--mut:#6b7280;--acc:#2438f0;--red:#e5322d;--card:#fff;--line:#d9dce1}
+@media(prefers-color-scheme:dark){:root{--bg:#101215;--ink:#f1f2f4;--mut:#9aa1ac;--card:#1a1d22;--line:#2b2f36;--acc:#6f7dff}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:1000px;margin:0 auto;padding:16px}h2{margin:22px 0 8px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+button,input,select{font:inherit;padding:9px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink)}
+button{cursor:pointer}button.p,nav button.on{background:var(--acc);color:#fff;border-color:var(--acc)}button.d{color:var(--red)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;margin-bottom:10px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.g label{font-size:12px;color:var(--mut);display:block}.g input,.g select{width:100%}
+.k{font-size:26px;font-weight:800}.s{color:var(--mut);font-size:13px}.low{color:var(--red);font-weight:700}
+table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+.hide{display:none}#t{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;display:none;z-index:9}
+</style></head><body><main>
+<div id="login" class="box" style="max-width:360px;margin:60px auto"><h2 style="margin-top:0">Administration NEY SHOES</h2>
+<form id="lf"><div class="g" style="grid-template-columns:1fr"><input id="em" type="email" placeholder="Email" required autocomplete="username"><input id="pw" type="password" placeholder="Mot de passe" required autocomplete="current-password"><button class="p">Se connecter</button></div></form></div>
+<div id="app" class="hide"><nav id="nv"></nav><div id="tab"></div><button onclick="sb.auth.signOut().then(()=>location.reload())">Déconnexion</button></div>
+<div id="t"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
+<script>
+const SUPABASE_URL='https://ytxcajcpotsdwvebrcbc.supabase.co',SUPABASE_KEY='sb_publishable_vMh96dmhMltVNN5yznUd7g_0QOgbwF3';
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=s=>document.querySelector(s),fmt=n=>Number(n||0).toLocaleString('fr-FR')+' FCFA';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LOW=3,ST={received:'Reçue',confirmed:'Confirmée',preparing:'Préparation',shipped:'Expédiée',delivered:'Livrée',cancelled:'Annulée'};
+let tab='stats';
+function t(m){const e=$('#t');e.textContent=m;e.style.display='block';setTimeout(()=>e.style.display='none',2500)}
+const ok=async(q,m)=>{const {error}=await q;if(error){t('Erreur : '+error.message);return false}if(m)t(m);return true};
+$('#lf').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.signInWithPassword({email:$('#em').value,password:$('#pw').value});
+ if(error)return t('Identifiants incorrects');init()};
+async function init(){const {data:s}=await sb.auth.getSession();if(!s.session)return;
+ const {data}=await sb.rpc('is_admin');if(!data){t('Ce compte n\'est pas administrateur');await sb.auth.signOut();return}
+ $('#login').classList.add('hide');$('#app').classList.remove('hide');go(tab)}
+function go(x){tab=x;$('#nv').innerHTML=[['stats','Statistiques'],['stock','Produits & stocks'],['orders','Commandes'],['mkt','Bannière & WhatsApp']].map(([k,l])=>`<button class="${k===x?'on':''}" onclick="go('${k}')">${l}</button>`).join('');
+ ({stats,stock,orders,mkt})[x]()}
+const dt=v=>v?new Date(new Date(v)-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16):'';
+async function stats(){
+ const [o,i,v,m]=await Promise.all([sb.from('orders').select('*'),sb.from('order_items').select('*,orders(status)'),
+  sb.from('variants').select('*,products(name)').order('stock'),sb.from('stock_movements').select('*,variants(size,color,products(name))').order('created_at',{ascending:false}).limit(25)]);
+ const O=o.data||[],I=(i.data||[]).filter(x=>x.orders?.status!=='cancelled'),V=v.data||[],now=Date.now(),d=n=>O.filter(x=>now-new Date(x.created_at)<n*864e5).length;
+ const live=O.filter(x=>x.status!=='cancelled'),del=O.filter(x=>x.status==='delivered');
+ const top=(key,val)=>Object.entries(I.reduce((a,x)=>(a[x[key]]=(a[x[key]]||0)+x.qty,a),{})).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([n,q])=>`<tr><td>${esc(n)}</td><td>${q} vendus</td></tr>`).join('')||'<tr><td>Pas encore de ventes</td></tr>';
+ const kp=(l,x)=>`<div class="box"><div class="k">${x}</div><div class="s">${l}</div></div>`;
+ $('#tab').innerHTML=`<div class="g">${kp('Commandes aujourd\'hui',d(1))}${kp('7 derniers jours',d(7))}${kp('30 derniers jours',d(30))}
+ ${kp('CA des commandes livrées',fmt(del.reduce((a,x)=>a+x.total,0)))}${kp('Panier moyen',fmt(live.length?live.reduce((a,x)=>a+x.total,0)/live.length:0))}
+ ${kp('Commandes annulées',O.length-live.length)}${kp('Stock global',V.reduce((a,x)=>a+(x.active?x.stock:0),0)+' paires')}</div>
+ <h2>Alertes de stock</h2><div class="box"><table>${V.filter(x=>x.active&&x.stock<=LOW).map(x=>`<tr><td>${esc(x.products?.name)} · ${x.size} ${esc(x.color)}</td><td class="low">${x.stock?x.stock+' restant(s)':'Épuisé'}</td></tr>`).join('')||'<tr><td>Aucune alerte</td></tr>'}</table></div>
+ <div class="g"><div><h2>Produits les plus vendus</h2><div class="box"><table>${top('product_name')}</table></div></div>
+ <div><h2>Marques populaires</h2><div class="box"><table>${top('brand')}</table></div></div></div>
+ <h2>Historique des stocks</h2><div class="box"><table>${(m.data||[]).map(x=>`<tr><td>${new Date(x.created_at).toLocaleString('fr-FR')}</td><td>${esc(x.variants?.products?.name)} · ${x.variants?.size}</td><td>${x.delta>0?'+':''}${x.delta}</td><td>${esc(x.reason)}</td></tr>`).join('')}</table></div>`}
+async function stock(){
+ const {data:P}=await sb.from('products').select('*,brands(name),variants(*)').order('created_at',{ascending:false});
+ const f=(id,l,v,ty='text')=>`<div><label>${l}</label><input id="${id}" type="${ty}" value="${esc(v)}"></div>`,
+  c=(id,l,v)=>`<div><label>${l}</label><select id="${id}"><option value="1" ${v?'selected':''}>Oui</option><option value="0" ${v?'':'selected'}>Non</option></select></div>`;
+ const form=(p,k)=>`<div class="g">${f(k+'b','Marque',p.brands?.name||'')}${f(k+'n','Modèle',p.name)}${f(k+'i','Image (lien)',p.image||'')}<div><label>Photo : téléphone ou ordinateur</label><input type="file" accept="image/*" onchange="up(this,'${k}i')"></div>${f(k+'p','Prix normal (FCFA)',p.price??'','number')}
+ ${f(k+'pp','Prix promo',p.promo_price??'','number')}${f(k+'ps','Début promo',dt(p.promo_start),'datetime-local')}${f(k+'pe','Fin promo',dt(p.promo_end),'datetime-local')}
+ ${c(k+'pa','Promo active',p.promo_active)}${c(k+'nw','Nouveauté',p.is_new)}${c(k+'bs','Meilleure vente',p.is_best)}${c(k+'ac','Visible en boutique',p.active??true)}</div>`;
+ $('#tab').innerHTML=`<h2>Nouveau modèle</h2><div class="box">${form({},'n_')}<br><button class="p" onclick="saveP()">Créer</button></div><h2>Catalogue</h2>`+
+ (P||[]).map(p=>`<details class="box"><summary><b>${esc(p.name)}</b> <span class="s">${esc(p.brands?.name)} · ${p.variants.reduce((a,v)=>a+v.stock,0)} paires</span></summary><br>${form(p,'e'+p.id+'_')}<br><button class="p" onclick="saveP(${p.id})">Enregistrer</button> <button class="d" onclick="delP(${p.id})">Supprimer</button>
+ <table style="margin-top:10px">${p.variants.sort((a,b)=>a.size-b.size).map(v=>`<tr><td>Pointure ${v.size} · ${esc(v.color)}</td><td><input id="s${v.id}" type="number" min="0" value="${v.stock}" style="width:80px"></td>
+ <td><button onclick="setStock(${v.id})">Mettre à jour</button></td><td><button onclick="togV(${v.id},${!v.active})">${v.active?'Désactiver':'Réactiver'}</button></td><td class="low">${!v.active?'Désactivée':v.stock<1?'Épuisé':v.stock<=LOW?'Stock faible':''}</td></tr>`).join('')}</table>
+ <div class="g" style="margin-top:8px"><div><label>Pointure</label><input id="vs${p.id}" type="number"></div><div><label>Couleur</label><input id="vc${p.id}" placeholder="Unique"></div><div><label>Stock</label><input id="vq${p.id}" type="number" min="0" value="0"></div><div><label>&nbsp;</label><button onclick="addV(${p.id})">Ajouter la pointure</button></div></div></details>`).join('')}
+async function saveP(id){const k=id?'e'+id+'_':'n_',g=x=>$('#'+k+x).value,n=x=>g(x)===''?null:Number(g(x)),iso=x=>g(x)?new Date(g(x)).toISOString():null;
+ const bn=g('b').trim();if(!bn||!g('n').trim()||n('p')===null)return t('Marque, modèle et prix sont obligatoires');
+ const {data:b,error}=await sb.from('brands').upsert({name:bn},{onConflict:'name'}).select().single();if(error)return t(error.message);
+ const row={brand_id:b.id,name:g('n').trim(),image:g('i')||null,price:n('p'),promo_price:n('pp'),promo_start:iso('ps'),promo_end:iso('pe'),promo_active:g('pa')==='1',is_new:g('nw')==='1',is_best:g('bs')==='1',active:g('ac')==='1'};
+ if(await ok(id?sb.from('products').update(row).eq('id',id):sb.from('products').insert(row),id?'Modèle enregistré':'Modèle créé'))stock()}
+async function delP(id){if(confirm('Supprimer ce modèle et ses pointures ?')&&await ok(sb.from('products').delete().eq('id',id),'Modèle supprimé'))stock()}
+async function setStock(v){if(await ok(sb.rpc('adjust_stock',{p_variant:v,p_stock:Number($('#s'+v).value),p_reason:'Ajustement admin'}),'Stock mis à jour'))stock()}
+async function togV(v,a){if(await ok(sb.from('variants').update({active:a}).eq('id',v),a?'Pointure réactivée':'Pointure désactivée'))stock()}
+async function addV(p){const s=Number($('#vs'+p).value),q=Number($('#vq'+p).value);if(!s)return t('Indiquez la pointure');
+ const {data,error}=await sb.from('variants').insert({product_id:p,size:s,color:$('#vc'+p).value.trim()||'Unique',stock:q}).select().single();
+ if(error)return t(error.message.includes('duplicate')?'Cette pointure existe déjà':error.message);
+ if(q)await sb.from('stock_movements').insert({variant_id:data.id,delta:q,reason:'Stock initial'});t('Pointure ajoutée');stock()}
+async function orders(){const {data}=await sb.from('orders').select('*,order_items(*)').order('created_at',{ascending:false}).limit(100);
+ $('#tab').innerHTML='<h2>Commandes</h2>'+((data||[]).map(o=>`<div class="box"><b>${esc(o.ref)}</b> · ${new Date(o.created_at).toLocaleString('fr-FR')} · <b>${fmt(o.total)}</b>
+ <div class="s">${esc(o.name)} · <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a> · ${esc(o.address)}</div>
+ <div>${o.order_items.map(i=>`${esc(i.product_name)} (${i.size}) x${i.qty}`).join(', ')}</div><br>
+ <select onchange="setSt('${o.id}',this.value)">${Object.entries(ST).map(([k,l])=>`<option value="${k}" ${k===o.status?'selected':''}>${l}</option>`).join('')}</select></div>`).join('')||'<p>Aucune commande pour le moment.</p>')}
+async function setSt(id,s){if(s==='cancelled'&&!confirm('Annuler la commande ? Le stock sera remis.')){return orders()}
+ if(await ok(sb.from('orders').update({status:s}).eq('id',id),'Statut mis à jour'))orders()}
+async function mkt(){const s=await sb.from('settings').select('*');const S={};(s.data||[]).forEach(r=>S[r.key]=r.value);
+ const L={whatsapp:'WhatsApp (ex. 221770000000)',banner_title:'Titre bannière',banner_text:'Texte bannière',banner_image:'Image bannière (URL)'};
+ $('#tab').innerHTML=`<h2>Bannière d'accueil & WhatsApp</h2><div class="box g">${Object.entries(L).map(([k,l])=>`<div><label>${l}</label><input id="st_${k}" value="${esc(S[k])}">${k==='banner_image'?'<input type="file" accept="image/*" onchange="up(this,\'st_banner_image\')">':''}</div>`).join('')}</div><button class="p" onclick="saveS()">Enregistrer</button>
+ </div>`}
+async function saveS(){const rows=['whatsapp','banner_title','banner_text','banner_image'].map(k=>({key:k,value:$('#st_'+k).value.trim()}));await ok(sb.from('settings').upsert(rows),'Réglages enregistrés')}
+async function shrink(f){if(!f.type.startsWith('image/'))return f;try{
+ const b=await createImageBitmap(f,{imageOrientation:'from-image'}),k=Math.min(1,1400/Math.max(b.width,b.height)),c=document.createElement('canvas');
+ c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);
+ return await new Promise(r=>c.toBlob(x=>r(x||f),'image/jpeg',.85))}catch{return f}}
+async function upload(f){const img=f.type.startsWith('image/'),b=await shrink(f),ext=img?'jpg':(f.name.split('.').pop()||'mp4').toLowerCase(),path=crypto.randomUUID()+'.'+ext;
+ const {error}=await sb.storage.from('media').upload(path,b,{contentType:img?'image/jpeg':f.type});
+ if(error){t('Envoi impossible : '+error.message);return null}return sb.storage.from('media').getPublicUrl(path).data.publicUrl}
+async function up(inp,id){const f=inp.files[0];if(!f)return;t('Envoi en cours…');const u=await upload(f);if(u){$('#'+id).value=u;t('Photo envoyée. Cliquez sur Enregistrer pour valider.')}}
+init();
+</script></main></body></html>

@@ -1,0 +1,176 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>NEY SHOES – Sneakers</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f2f4;--ink:#15181d;--mut:#6b7280;--acc:#2438f0;--red:#e5322d;--card:#fff;--line:#d9dce1}
+@media(prefers-color-scheme:dark){:root{--bg:#101215;--ink:#f1f2f4;--mut:#9aa1ac;--card:#1a1d22;--line:#2b2f36;--acc:#6f7dff}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Archivo,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-top:env(safe-area-inset-top,0)}
+button{font:inherit;cursor:pointer}a{color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:12px 18px}
+.logo{font-weight:900;font-stretch:125%;letter-spacing:-.5px;font-size:20px;margin-right:auto;cursor:pointer}
+nav button,.ic{background:none;border:0;color:var(--ink);font-weight:600;padding:6px 4px;position:relative}
+nav button.on{border-bottom:2px solid var(--acc)}
+.cnt{background:var(--acc);color:#fff;border-radius:9px;font-size:11px;padding:1px 6px;margin-left:3px}
+main{max-width:1100px;margin:0 auto;padding:0 18px 60px}
+.hero{padding:34px 0 18px;background-size:cover;background-position:center}
+.hero h1{font-size:clamp(44px,12vw,128px);line-height:.88;margin:0;font-weight:900;font-stretch:125%;letter-spacing:-3px}
+.hero p{max-width:46ch;color:var(--mut);font-size:18px}
+h2{font-size:26px;font-weight:800;font-stretch:112%;margin:38px 0 12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:7px 14px;white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;position:relative;cursor:pointer}
+.card img,.ph{width:100%;aspect-ratio:1;object-fit:cover;background:#e4e6ea;display:block}
+.card .b{padding:12px}.brand{color:var(--mut);font-size:13px}.nm{font-weight:700;margin:2px 0 6px}
+.old{text-decoration:line-through;color:var(--mut);margin-right:6px;font-size:14px}.now{font-weight:800}
+.badge{position:absolute;left:10px;top:10px;background:var(--red);color:#fff;font-weight:800;font-size:12px;padding:3px 8px;border-radius:3px}
+.badge.new{background:var(--acc)}.sold{position:absolute;inset:0;background:#fffa;display:grid;place-items:center;font-weight:900;color:#000}
+.heart{position:absolute;right:8px;top:8px;background:var(--card);border:1px solid var(--line);border-radius:50%;width:36px;height:36px;font-size:18px;color:var(--mut);z-index:2}
+.heart.on{color:var(--red);animation:pop .35s}@keyframes pop{50%{transform:scale(1.4)}}
+.flash{background:var(--ink);color:var(--bg);margin:30px -18px 0;padding:6px 18px 26px}
+.flash .card{color:var(--ink)}.timer{display:flex;gap:8px;font-weight:900;font-size:30px;font-stretch:125%;margin-bottom:12px}
+.timer span{background:var(--red);color:#fff;padding:4px 10px;border-radius:4px;min-width:56px;text-align:center}
+.over{position:fixed;inset:0;background:#0008;z-index:20;display:none;align-items:flex-end;justify-content:center}
+.over.on{display:flex}.sheet{background:var(--bg);width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:12px 12px 0 0;padding:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0))}
+.sz{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.sz button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:4px;min-width:48px;padding:10px}
+.sz button.on{background:var(--ink);color:var(--bg)}.sz button:disabled{opacity:.4;text-decoration:line-through}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:4px;padding:13px 18px;font-weight:700;width:100%}
+.btn:disabled{opacity:.5}.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);font:inherit;margin:4px 0 10px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.row img{width:56px;height:56px;object-fit:cover;border-radius:4px}.q button{width:28px;height:28px}
+.tl{list-style:none;padding:0;margin:18px 0}.tl li{padding:0 0 18px 30px;position:relative;color:var(--mut)}
+.tl li:before{content:"";position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;border:2px solid var(--line);background:var(--bg)}
+.tl li:after{content:"";position:absolute;left:7px;top:20px;bottom:-2px;width:2px;background:var(--line)}.tl li:last-child:after{display:none}
+.tl li.done{color:var(--ink);font-weight:700}.tl li.done:before{background:var(--acc);border-color:var(--acc)}
+.tl li.cur:before{box-shadow:0 0 0 5px #2438f033}
+.social{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.social a{background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:4px;text-decoration:none;font-weight:700}
+#toasts{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0));display:flex;flex-direction:column;align-items:center;gap:8px;z-index:50;pointer-events:none}
+.toast{background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:6px;font-weight:600;animation:up .25s;max-width:90vw}.toast.err{background:var(--red);color:#fff}
+@keyframes up{from{transform:translateY(12px);opacity:0}}
+.empty{color:var(--mut);padding:30px 0}.hide{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style></head><body>
+<header><div class="logo" onclick="show('shop')">NEY SHOES</div>
+<nav><button data-v="shop" class="on" onclick="show('shop')">Boutique</button>
+<button data-v="favs" onclick="show('favs')">Favoris<span class="cnt" id="fc">0</span></button>
+<button data-v="track" onclick="show('track')">Ma commande</button></nav>
+<button class="ic" onclick="openCart()" aria-label="Panier">Panier<span class="cnt" id="cc">0</span></button></header>
+<main>
+<section id="v-shop">
+ <div class="hero" id="hero"><h1>NEY<br>SHOES</h1><p id="bt"></p></div>
+ <div id="flashBox"></div>
+ <div id="offerBox"></div>
+ <h2>Catalogue</h2><div class="chips" id="chips"></div><div class="grid" id="grid" style="margin-top:14px"></div>
+</section>
+<section id="v-favs" class="hide"><h2>Mes favoris</h2><div class="grid" id="favGrid"></div></section>
+<section id="v-track" class="hide"><h2>Suivre ma commande</h2>
+ <form id="tf" style="max-width:420px"><label>Numéro de commande<input id="tref" placeholder="NEY-240101-12345" required></label>
+ <label>Téléphone<input id="tph" type="tel" inputmode="tel" required></label><button class="btn">Suivre</button></form>
+ <div id="tres" style="max-width:520px"></div></section>
+</main>
+<div class="over" id="pm"><div class="sheet" id="pmc"></div></div>
+<div class="over" id="cm"><div class="sheet" id="cmc"></div></div>
+<div id="toasts" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
+<script>
+const SUPABASE_URL='https://ytxcajcpotsdwvebrcbc.supabase.co',SUPABASE_KEY='sb_publishable_vMh96dmhMltVNN5yznUd7g_0QOgbwF3';
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=s=>document.querySelector(s),fmt=n=>Number(n).toLocaleString('fr-FR')+' FCFA';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let P=[],S={},fav=ls('ney_fav',[]),cart=ls('ney_cart',[]),flt='all',busy=false,idem=null,tpoll=null;
+const promo=p=>p.promo_active&&p.promo_price!=null&&new Date(p.promo_start||0)<=new Date()&&(!p.promo_end||new Date(p.promo_end)>new Date());
+const price=p=>promo(p)?p.promo_price:p.price;
+const avail=p=>p.variants.filter(v=>v.active&&v.stock>0);
+function toast(m,err){const t=document.createElement('div');t.className='toast'+(err?' err':'');t.textContent=m;$('#toasts').append(t);setTimeout(()=>t.remove(),2800)}
+function show(v){['shop','favs','track'].forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ if(v==='favs')renderFavs();clearInterval(tpoll);scrollTo(0,0)}
+function card(p){const a=avail(p).length>0,pr=promo(p),f=fav.includes(p.id);
+ return `<div class="card" onclick="openP(${p.id})"><button class="heart ${f?'on':''}" aria-label="Favori" onclick="event.stopPropagation();toggleFav(${p.id})">${f?'♥':'♡'}</button>
+ ${p.image?`<img loading="lazy" src="${esc(p.image)}" alt="${esc(p.name)}">`:'<div class="ph"></div>'}
+ ${pr?`<span class="badge">PROMO -${Math.round(100-p.promo_price*100/p.price)}%</span>`:p.is_new?'<span class="badge new">NOUVEAU</span>':''}
+ ${a?'':'<div class="sold">Épuisé</div>'}
+ <div class="b"><div class="brand">${esc(p.brands?.name)}</div><div class="nm">${esc(p.name)}</div>
+ ${pr?`<span class="old">${fmt(p.price)}</span>`:''}<span class="now">${fmt(price(p))}</span></div></div>`}
+async function load(){
+ const [a,b]=await Promise.all([sb.from('products').select('*,brands(name),variants(id,size,color,stock,active)').eq('active',true).order('created_at',{ascending:false}),
+  sb.from('settings').select('*')]);
+ if(a.error){toast('Chargement impossible. Réessayez.',1);return}
+ P=a.data;(b.data||[]).forEach(r=>S[r.key]=r.value);render()}
+function render(){
+ $('#bt').textContent=S.banner_text||'';if(S.banner_image)$('#hero').style.backgroundImage=`linear-gradient(#f1f2f4cc,#f1f2f4cc),url("${S.banner_image.replace(/"/g,'')}")`;
+ const pm=P.filter(promo),fl=pm.filter(p=>p.promo_end),of=pm.filter(p=>!p.promo_end);
+ $('#flashBox').innerHTML=fl.length?`<div class="flash"><h2>Ventes flash</h2><div class="timer" id="tm"></div><div class="grid">${fl.map(card).join('')}</div></div>`:'';
+ $('#offerBox').innerHTML=of.length?`<h2>Offres spéciales</h2><div class="grid">${of.map(card).join('')}</div>`:'';
+ const brands=[...new Set(P.map(p=>p.brands?.name).filter(Boolean))];
+ $('#chips').innerHTML=[['all','Tout'],['new','Nouveautés'],['best','Meilleures ventes'],...brands.map(b=>['b:'+b,b])].map(([k,l])=>`<button class="chip ${flt===k?'on':''}" onclick="flt='${k.replace(/'/g,"\\'")}';render()">${esc(l)}</button>`).join('');
+ const list=P.filter(p=>flt==='all'||(flt==='new'&&p.is_new)||(flt==='best'&&p.is_best)||flt==='b:'+p.brands?.name);
+ $('#grid').innerHTML=list.map(card).join('')||'<div class="empty">Aucun modèle dans cette catégorie.</div>';
+ count();tick()}
+function tick(){const e=$('#tm');if(!e)return;
+ const ends=P.filter(p=>promo(p)&&p.promo_end).map(p=>+new Date(p.promo_end)),d=Math.min(...ends)-Date.now();
+ if(d<=0){render();return}const z=n=>String(n).padStart(2,'0'),s=d/1e3|0;
+ e.innerHTML=`<span>${z(s/86400|0)}j</span><span>${z(s%86400/3600|0)}h</span><span>${z(s%3600/60|0)}m</span><span>${z(s%60)}s</span>`;setTimeout(tick,1000)}
+function count(){$('#fc').textContent=fav.length;$('#cc').textContent=cart.reduce((a,c)=>a+c.qty,0)}
+function toggleFav(id){const i=fav.indexOf(id);i<0?(fav.push(id),toast('Ajouté aux favoris')):(fav.splice(i,1),toast('Retiré des favoris'));
+ sv('ney_fav',fav);render();if(!$('#v-favs').classList.contains('hide'))renderFavs()}
+function renderFavs(){const l=P.filter(p=>fav.includes(p.id));
+ $('#favGrid').innerHTML=l.map(p=>card(p)+'').join('')||'<div class="empty">Touchez le cœur d\'un modèle pour le retrouver ici.</div>'}
+let sel={};
+function openP(id){const p=P.find(x=>x.id===id);sel={p,v:null};const sizes=[...p.variants].filter(v=>v.active).sort((a,b)=>a.size-b.size);
+ $('#pmc').innerHTML=`${p.image?`<img src="${esc(p.image)}" style="width:100%;border-radius:6px" alt="">`:''}
+ <div class="brand">${esc(p.brands?.name)}</div><h3 style="margin:2px 0">${esc(p.name)}</h3>
+ <div>${promo(p)?`<span class="old">${fmt(p.price)}</span>`:''}<b>${fmt(price(p))}</b></div>
+ <p style="margin:14px 0 0">Pointure</p><div class="sz">${sizes.map(v=>`<button ${v.stock<1?'disabled':''} onclick="pick(${v.id},this)">${v.size}${v.color!=='Unique'?` · ${esc(v.color)}`:''}${v.stock<1?' (Épuisé)':v.stock<=3?` · ${v.stock} restant${v.stock>1?'s':''}`:''}</button>`).join('')||'<span class="empty">Aucune pointure disponible</span>'}</div>
+ <button class="btn" onclick="addCart()" ${avail(p).length?'':'disabled'}>Ajouter au panier</button>
+ <button class="btn alt" style="margin-top:8px" onclick="closeAll()">Fermer</button>`;$('#pm').classList.add('on')}
+function pick(vid,b){sel.v=vid;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
+function addCart(){if(!sel.v)return toast('Choisissez une pointure',1);
+ const v=sel.p.variants.find(x=>x.id===sel.v),c=cart.find(x=>x.vid===v.id);
+ if((c?c.qty:0)+1>v.stock)return toast('Stock insuffisant',1);
+ c?c.qty++:cart.push({vid:v.id,pid:sel.p.id,qty:1});sv('ney_cart',cart);count();closeAll();toast('Ajouté au panier')}
+function closeAll(){document.querySelectorAll('.over').forEach(o=>o.classList.remove('on'))}
+document.querySelectorAll('.over').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeAll()}));
+const look=c=>{const p=P.find(x=>x.id===c.pid);return p?{p,v:p.variants.find(v=>v.id===c.vid)}:{}};
+function openCart(){cart=cart.filter(c=>{const {v}=look(c);return v&&v.active&&v.stock>0});cart.forEach(c=>{const {v}=look(c);c.qty=Math.min(c.qty,v.stock)});sv('ney_cart',cart);count();
+ const tot=cart.reduce((a,c)=>{const {p}=look(c);return a+price(p)*c.qty},0);
+ $('#cmc').innerHTML=cart.length?`<h3 style="margin-top:0">Mon panier</h3>${cart.map((c,i)=>{const {p,v}=look(c);return `<div class="row"><img src="${esc(p.image)}" alt=""><div style="flex:1"><b>${esc(p.name)}</b><br><small>Pointure ${v.size}${v.color!=='Unique'?' · '+esc(v.color):''} · ${fmt(price(p))}</small></div>
+ <span class="q"><button onclick="qty(${i},-1)">−</button> ${c.qty} <button onclick="qty(${i},1)">+</button></span></div>`}).join('')}
+ <p style="font-size:20px"><b>Total : ${fmt(tot)}</b></p>
+ <form id="of"><input id="on" placeholder="Nom complet" required minlength="2" autocomplete="name"><input id="op" type="tel" inputmode="tel" placeholder="Téléphone" required minlength="8" autocomplete="tel">
+ <textarea id="oa" placeholder="Adresse de livraison" required rows="2"></textarea><button class="btn" id="ob">Commander sur WhatsApp</button></form>
+ <button class="btn alt" style="margin-top:8px" onclick="closeAll()">Continuer mes achats</button>`
+ :'<div class="empty">Votre panier est vide.</div><button class="btn alt" onclick="closeAll()">Voir la boutique</button>';
+ $('#cm').classList.add('on');const f=$('#of');if(f)f.onsubmit=order}
+function qty(i,d){const c=cart[i],{v}=look(c);if(d>0&&c.qty+1>v.stock)return toast('Stock insuffisant',1);c.qty+=d;if(c.qty<1)cart.splice(i,1);sv('ney_cart',cart);openCart()}
+async function order(e){e.preventDefault();if(busy)return;busy=true;$('#ob').disabled=true;
+ idem=idem||crypto.randomUUID();
+ const snap=cart.map(c=>{const {p,v}=look(c);return `• ${p.name} – pointure ${v.size}${v.color!=='Unique'?' '+v.color:''} x${c.qty}`}).join('\n');
+ const name=$('#on').value,phone=$('#op').value;
+ const {data,error}=await sb.rpc('place_order',{p_items:cart.map(c=>({variant_id:c.vid,qty:c.qty})),p_name:name,p_phone:phone,p_address:$('#oa').value,p_idem:idem});
+ busy=false;
+ if(error){$('#ob').disabled=false;const m=error.message||'';
+  toast(/^(STOCK|INVALID):/.test(m)?m.replace(/^\w+:/,''):'Commande impossible. Réessayez.',1);if(/^STOCK/.test(m)){idem=null;await load();openCart()}return}
+ cart=[];idem=null;sv('ney_cart',cart);sv('ney_last',{ref:data.ref,phone});count();closeAll();toast('Commande enregistrée : '+data.ref);
+ const msg=`Bonjour NEY SHOES, ma commande ${data.ref}\n${snap}\nTotal : ${fmt(data.total)}\nNom : ${name}\nTéléphone : ${phone}\nAdresse : ${$('#oa').value}`;
+ $('#tref').value=data.ref;$('#tph').value=phone;load();
+ location.href=`https://wa.me/${(S.whatsapp||'').replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`}
+const STEPS=['Commande reçue','Commande confirmée','Préparation','Expédition','Livraison terminée'],KEYS=['received','confirmed','preparing','shipped','delivered'];
+async function track(){const {data,error}=await sb.rpc('track_order',{p_ref:$('#tref').value,p_phone:$('#tph').value});
+ if(error||!data){clearInterval(tpoll);$('#tres').innerHTML='<p class="empty">Aucune commande ne correspond à ces informations. Vérifiez le numéro et le téléphone.</p>';return}
+ const i=KEYS.indexOf(data.status);
+ $('#tres').innerHTML=`<p><b>${esc(data.ref)}</b> · ${new Date(data.created_at).toLocaleDateString('fr-FR')}</p>
+ ${data.items.map(x=>`<div class="row"><span>${esc(x.name)} · pointure ${x.size} · x${x.qty}</span><b>${fmt(x.price*x.qty)}</b></div>`).join('')}
+ <p style="font-size:20px"><b>Total : ${fmt(data.total)}</b></p>
+ ${data.status==='cancelled'?'<p style="color:var(--red);font-weight:700">Commande annulée</p>':`<ul class="tl">${STEPS.map((s,k)=>`<li class="${k<=i?'done':''} ${k===i?'cur':''}">${s}</li>`).join('')}</ul>`}`}
+$('#tf').onsubmit=e=>{e.preventDefault();clearInterval(tpoll);track();tpoll=setInterval(track,15000)};
+const last=ls('ney_last',null);if(last){$('#tref').value=last.ref;$('#tph').value=last.phone}
+load();
+</script></body></html>
