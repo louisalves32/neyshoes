@@ -13,7 +13,7 @@ nav button,.ic{background:none;border:0;color:var(--ink);font-weight:600;padding
 nav button.on{border-bottom:2px solid var(--acc)}
 .cnt{background:var(--acc);color:#fff;border-radius:9px;font-size:11px;padding:1px 6px;margin-left:3px}
 main{max-width:1100px;margin:0 auto;padding:0 18px 60px}
-.hero{padding:34px 0 18px;background-size:cover;background-position:center}
+.hero{padding:34px 18px 18px;border-radius:6px;background-size:cover;background-position:center}
 .hero h1{font-size:clamp(44px,12vw,128px);line-height:.88;margin:0;font-weight:900;font-stretch:125%;letter-spacing:-3px}
 .hero p{max-width:46ch;color:var(--mut);font-size:18px}
 h2{font-size:26px;font-weight:800;font-stretch:112%;margin:38px 0 12px}
@@ -62,7 +62,7 @@ input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radiu
 <button class="ic" onclick="openCart()" aria-label="Panier">Panier<span class="cnt" id="cc">0</span></button></header>
 <main>
 <section id="v-shop">
- <div class="hero" id="hero"><h1>NEY<br>SHOES</h1><p id="bt"></p></div>
+ <div class="hero" id="hero"><h1>NEY<br>SHOP</h1><p id="bt"></p></div>
  <div id="flashBox"></div>
  <div id="offerBox"></div>
  <h2>Catalogue</h2><div class="chips" id="chips"></div><div class="grid" id="grid" style="margin-top:14px"></div>
@@ -105,7 +105,7 @@ async function load(){
  if(a.error){toast('Chargement impossible. Réessayez.',1);return}
  P=a.data;(b.data||[]).forEach(r=>S[r.key]=r.value);render()}
 function render(){
- $('#bt').textContent=S.banner_text||'';if(S.banner_image)$('#hero').style.backgroundImage=`linear-gradient(#f1f2f4cc,#f1f2f4cc),url("${S.banner_image.replace(/"/g,'')}")`;
+ $('#bt').textContent=S.banner_text||'';if(S.banner_image)$('#hero').style.backgroundImage=`linear-gradient(color-mix(in srgb,var(--bg) 78%,transparent),color-mix(in srgb,var(--bg) 78%,transparent)),url("${S.banner_image.replace(/"/g,'')}")`;
  const pm=P.filter(promo),fl=pm.filter(p=>p.promo_end),of=pm.filter(p=>!p.promo_end);
  $('#flashBox').innerHTML=fl.length?`<div class="flash"><h2>Ventes flash</h2><div class="timer" id="tm"></div><div class="grid">${fl.map(card).join('')}</div></div>`:'';
  $('#offerBox').innerHTML=of.length?`<h2>Offres spéciales</h2><div class="grid">${of.map(card).join('')}</div>`:'';
